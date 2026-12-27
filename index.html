@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VidyutGyan Control Panel</title>
-  <script src="https://jsdelivr.net"></script>
+  <script src="./mqtt.min.js"></script>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -64,11 +64,6 @@
       client.publish(TOPIC, state, { retain: true });
       document.getElementById("status").innerText = "Status: " + state;
     }
-
-  const s = document.createElement("script");
-  s.src = "https://" + "cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js";
-  document.head.appendChild(s);
-</script>
-
+  </script>
 </body>
 </html>
