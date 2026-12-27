@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Control Panel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      width: 280px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .on-btn { background: #28a745; color: white; }
+    .off-btn { background: #dc3545; color: white; }
+    #status { margin-top: 15px; color: #aaaaaa; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Relay Control</h2>
+    <button class="on-btn" onclick="setRelay('ON')">TURN ON</button>
+    <button class="off-btn" onclick="setRelay('OFF')">TURN OFF</button>
+    <p id="status">Status: Waiting...</p>
+  </div>
+
+  <script>
+    function setRelay(state) {
+      document.getElementById("status").innerText = "Status: " + state;
+      // Later, add your Firebase or MQTT command here
+      console.log("Command sent:", state);
+    }
+  </script>
+</body>
+</html>
