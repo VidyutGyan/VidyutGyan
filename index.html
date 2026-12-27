@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Device Control Panel</title>
+  <title>VidyutGyan Control Panel</title>
+  <script src="https://unpkg.com"></script>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -43,14 +44,30 @@
     <h2>Relay Control</h2>
     <button class="on-btn" onclick="setRelay('ON')">TURN ON</button>
     <button class="off-btn" onclick="setRelay('OFF')">TURN OFF</button>
-    <p id="status">Status: Waiting...</p>
+    <p id="status">Connecting to cloud...</p>
   </div>
 
   <script>
+    // 1. Change this topic to your own unique secret path!
+    const TOPIC = "vidyutgyan/relay/secret99";
+
+    // Connects securely (WSS) to free public EMQX broker (required for HTTPS GitHub Pages)
+    const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
+
+    client.on("connect", () => {
+      document.getElementById("status").innerText = "Connected! Ready.";
+      client.subscribe(TOPIC);
+    });
+
+    // Updates status text even if controlled from another phone/browser
+    client.on("message", (topic, message) => {
+      document.getElementById("status").innerText = "Status: " + message.toString();
+    });
+
     function setRelay(state) {
+      // 'retain: true' ensures your ESP remembers the last state even after a reboot
+      client.publish(TOPIC, state, { retain: true });
       document.getElementById("status").innerText = "Status: " + state;
-      // Later, add your Firebase or MQTT command here
-      console.log("Command sent:", state);
     }
   </script>
 </body>
